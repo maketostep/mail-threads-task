@@ -1,0 +1,26 @@
+{
+  "name": "mail-threads",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "worker": "node dist/worker.js",
+    "exporter": "node dist/exporter.js",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "prettier": "^3.9.6",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
