@@ -48,13 +48,13 @@ describe('resolveThreads', () => {
     expect(result.get('<e>')?.parentId).toBe('<b>');
   });
 
-  it('оставляет в одном разговоре письма, ссылающиеся на общего отсутствующего предка', async () => {
+  it('не склеивает письма, ссылающиеся на общего отсутствующего предка', async () => {
     const result = await run([
       message('<b>', '<missing>', ['<missing>']),
       message('<c>', '<missing>', ['<missing>']),
     ]);
 
-    expect(result.get('<b>')?.threadKey).toBe(result.get('<c>')?.threadKey);
+    expect(result.get('<b>')?.threadKey).not.toBe(result.get('<c>')?.threadKey);
     expect(result.get('<b>')?.parentId).toBeNull();
   });
 
